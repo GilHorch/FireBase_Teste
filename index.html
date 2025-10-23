@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Física Avançada - Portal Educacional</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0a84ff;
+            --primary-dark: #0066cc;
+            --background: #1c1c1e;
+            --card-bg: #2c2c2e;
+            --text: #f2f2f7;
+            --text-secondary: #aeaeb2;
+            --border: #38383a;
+            --success: #30d158;
+            --error: #ff453a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header e Navegação */
+        header {
+            background-color: rgba(28, 28, 30, 0.9);
+            backdrop-filter: blur(20px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--card-bg);
+            min-width: 200px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+            border-radius: 10px;
+            padding: 0.5rem 0;
+            z-index: 1;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .dropdown-content a {
+            display: block;
+            padding: 0.75rem 1.5rem;
+            color: var(--text);
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .dropdown-content a:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            outline: none;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(255,255,255,0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Conteúdo Principal */
+        main {
+            margin-top: 80px;
+            padding: 2rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, var(--primary), #5ac8fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .profile-section {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary);
+        }
+
+        .profile-info h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-info p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .profile-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .detail-card {
+            background-color: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .detail-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .detail-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Modal de Login */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            animation: slideUp 0.5s ease;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            font-size: 1.5rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background-color: rgba(255,255,255,0.05);
+            color: var(--text);
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .form-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .form-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .error-message {
+            color: var(--error);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .success-message {
+            color: var(--success);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        /* Animações */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .profile-section {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cabeçalho com Menu -->
+    <header>
+        <div class="logo">
+            <i class="fas fa-atom"></i>
+            <span>Física Avançada</span>
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="#" class="active">Início</a></li>
+                <li class="dropdown">
+                    <a href="#">Conteúdos <i class="fas fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="#">Mecânica Clássica</a>
+                        <a href="#">Termodinâmica</a>
+                        <a href="#">Eletromagnetismo</a>
+                        <a href="#">Óptica</a>
+                        <a href="#">Física Moderna</a>
+                        <a href="#">Física Quântica</a>
+                    </div>
+                </li>
+                <li><a href="#">Exercícios</a></li>
+                <li><a href="#">Simulações</a></li>
+                <li><a href="#">Contato</a></li>
+            </ul>
+        </nav>
+        
+        <div class="auth-buttons">
+            <button class="btn btn-outline" id="loginBtn">Entrar</button>
+            <button class="btn btn-primary" id="signupBtn">Cadastrar</button>
+        </div>
+    </header>
+
+    <!-- Conteúdo Principal -->
+    <main>
+        <section class="hero">
+            <h1>Explorando o Universo da Física</h1>
+            <p>Descubra os segredos do universo através de conteúdos educacionais interativos e de alta qualidade.</p>
+            <button class="btn btn-primary">Começar a Explorar</button>
+        </section>
+
+        <section class="profile-section">
+            <div class="profile-header">
+                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=400&q=80" alt="Professor" class="profile-pic">
+                <div class="profile-info">
+                    <h2>Dr. Carlos Mendonça</h2>
+                    <p>Professor de Física e Pesquisador</p>
+                </div>
+            </div>
+            
+            <div class="profile-details">
+                <div class="detail-card">
+                    <h3><i class="fas fa-graduation-cap"></i> Formação Acadêmica</h3>
+                    <ul>
+                        <li>Doutorado em Física Teórica - Universidade de São Paulo (USP)</li>
+                        <li>Mestrado em Física de Partículas - Universidade Estadual de Campinas (UNICAMP)</li>
+                        <li>Bacharelado em Física - Universidade Federal do Rio de Janeiro (UFRJ)</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-card">
+                    <h3><i class="fas fa-briefcase"></i> Experiência Profissional</h3>
+                    <ul>
+                        <li>Professor Titular de Física - Universidade Federal de Minas Gerais (UFMG) - 2015-presente</li>
+                        <li>Pesquisador Visitante - CERN (Organização Europeia para a Pesquisa Nuclear) - 2012-2014</li>
+                        <li>Consultor Científico - Instituto de Física Teórica - 2010-2012</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-card">
+                    <h3><i class="fas fa-flask"></i> Áreas de Atuação</h3>
+                    <ul>
+                        <li>Física de Partículas e Altas Energias</li>
+                        <li>Mecânica Quântica Avançada</li>
+                        <li>Cosmologia e Astrofísica</li>
+                        <li>Divulgação Científica</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-card">
+                    <h3><i class="fas fa-trophy"></i> Reconhecimentos</h3>
+                    <ul>
+                        <li>Prêmio de Melhor Pesquisador Jovem - Sociedade Brasileira de Física (2018)</li>
+                        <li>Bolsa de Produtividade em Pesquisa - CNPq (2016-2023)</li>
+                        <li>Autor de mais de 50 artigos científicos em revistas internacionais</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal de Login -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Entrar na Plataforma</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">E-mail</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Senha</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <div class="error-message" id="loginError"></div>
+                <div class="success-message" id="loginSuccess"></div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Entrar</button>
+                <div class="form-footer">
+                    <a href="#">Esqueci minha senha</a>
+                    <a href="#" id="switchToSignup">Criar uma conta</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Cadastro -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Criar Conta</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="signupName">Nome Completo</label>
+                    <input type="text" id="signupName" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupEmail">E-mail</label>
+                    <input type="email" id="signupEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupPassword">Senha</label>
+                    <input type="password" id="signupPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="signupConfirmPassword">Confirmar Senha</label>
+                    <input type="password" id="signupConfirmPassword" required>
+                </div>
+                <div class="error-message" id="signupError"></div>
+                <div class="success-message" id="signupSuccess"></div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Cadastrar</button>
+                <div class="form-footer">
+                    <a href="#" id="switchToLogin">Já tenho uma conta</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        // Import the functions you need from the SDKs you need
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-analytics.js";
+        import { 
+            getAuth, 
+            createUserWithEmailAndPassword, 
+            signInWithEmailAndPassword,
+            onAuthStateChanged,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-auth.js";
+        import { 
+            getFirestore, 
+            doc, 
+            setDoc, 
+            getDoc 
+        } from "https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore.js";
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyC_6Oa1fipYF6MS--ZT2fhPdC_9EvobzHE",
+            authDomain: "siteteste-bdc2a.firebaseapp.com",
+            projectId: "siteteste-bdc2a",
+            storageBucket: "siteteste-bdc2a.firebasestorage.app",
+            messagingSenderId: "516089946621",
+            appId: "1:516089946621:web:54c9e6e95896d80de57994",
+            measurementId: "G-G88VSXTP6G"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // Elementos da UI
+        const loginBtn = document.getElementById('loginBtn');
+        const signupBtn = document.getElementById('signupBtn');
+        const loginModal = document.getElementById('loginModal');
+        const signupModal = document.getElementById('signupModal');
+        const closeBtns = document.querySelectorAll('.close-btn');
+        const switchToSignup = document.getElementById('switchToSignup');
+        const switchToLogin = document.getElementById('switchToLogin');
+        const loginForm = document.getElementById('loginForm');
+        const signupForm = document.getElementById('signupForm');
+        const loginError = document.getElementById('loginError');
+        const signupError = document.getElementById('signupError');
+        const loginSuccess = document.getElementById('loginSuccess');
+        const signupSuccess = document.getElementById('signupSuccess');
+
+        // Abrir modais
+        loginBtn.addEventListener('click', () => {
+            loginModal.style.display = 'flex';
+        });
+
+        signupBtn.addEventListener('click', () => {
+            signupModal.style.display = 'flex';
+        });
+
+        // Fechar modais
+        closeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                loginModal.style.display = 'none';
+                signupModal.style.display = 'none';
+                clearMessages();
+            });
+        });
+
+        // Alternar entre modais
+        switchToSignup.addEventListener('click', (e) => {
+            e.preventDefault();
+            loginModal.style.display = 'none';
+            signupModal.style.display = 'flex';
+            clearMessages();
+        });
+
+        switchToLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            signupModal.style.display = 'none';
+            loginModal.style.display = 'flex';
+            clearMessages();
+        });
+
+        // Fechar modal ao clicar fora
+        window.addEventListener('click', (e) => {
+            if (e.target === loginModal) {
+                loginModal.style.display = 'none';
+                clearMessages();
+            }
+            if (e.target === signupModal) {
+                signupModal.style.display = 'none';
+                clearMessages();
+            }
+        });
+
+        // Limpar mensagens de erro/sucesso
+        function clearMessages() {
+            loginError.style.display = 'none';
+            signupError.style.display = 'none';
+            loginSuccess.style.display = 'none';
+            signupSuccess.style.display = 'none';
+        }
+
+        // Cadastro de usuário
+        signupForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+            
+            // Validação básica
+            if (password !== confirmPassword) {
+                signupError.textContent = 'As senhas não coincidem.';
+                signupError.style.display = 'block';
+                return;
+            }
+            
+            if (password.length < 6) {
+                signupError.textContent = 'A senha deve ter pelo menos 6 caracteres.';
+                signupError.style.display = 'block';
+                return;
+            }
+            
+            // Criar usuário no Firebase Auth
+            createUserWithEmailAndPassword(auth, email, password)
+                .then((userCredential) => {
+                    // Usuário criado com sucesso
+                    const user = userCredential.user;
+                    
+                    // Salvar informações adicionais no Firestore
+                    return setDoc(doc(db, 'users', user.uid), {
+                        name: name,
+                        email: email,
+                        createdAt: new Date(),
+                        profileComplete: false
+                    });
+                })
+                .then(() => {
+                    signupSuccess.textContent = 'Conta criada com sucesso!';
+                    signupSuccess.style.display = 'block';
+                    signupError.style.display = 'none';
+                    
+                    // Limpar formulário
+                    signupForm.reset();
+                    
+                    // Fechar modal após 2 segundos
+                    setTimeout(() => {
+                        signupModal.style.display = 'none';
+                        clearMessages();
+                    }, 2000);
+                })
+                .catch((error) => {
+                    const errorCode = error.code;
+                    let errorMessage = 'Ocorreu um erro ao criar a conta.';
+                    
+                    if (errorCode === 'auth/email-already-in-use') {
+                        errorMessage = 'Este e-mail já está em uso.';
+                    } else if (errorCode === 'auth/invalid-email') {
+                        errorMessage = 'E-mail inválido.';
+                    } else if (errorCode === 'auth/weak-password') {
+                        errorMessage = 'A senha é muito fraca.';
+                    }
+                    
+                    signupError.textContent = errorMessage;
+                    signupError.style.display = 'block';
+                    signupSuccess.style.display = 'none';
+                });
+        });
+
+        // Login de usuário
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            signInWithEmailAndPassword(auth, email, password)
+                .then((userCredential) => {
+                    // Login bem-sucedido
+                    const user = userCredential.user;
+                    
+                    loginSuccess.textContent = 'Login realizado com sucesso!';
+                    loginSuccess.style.display = 'block';
+                    loginError.style.display = 'none';
+                    
+                    // Limpar formulário
+                    loginForm.reset();
+                    
+                    // Fechar modal após 2 segundos
+                    setTimeout(() => {
+                        loginModal.style.display = 'none';
+                        clearMessages();
+                        updateUIForAuthenticatedUser(user);
+                    }, 2000);
+                })
+                .catch((error) => {
+                    const errorCode = error.code;
+                    let errorMessage = 'Ocorreu um erro ao fazer login.';
+                    
+                    if (errorCode === 'auth/invalid-email') {
+                        errorMessage = 'E-mail inválido.';
+                    } else if (errorCode === 'auth/user-disabled') {
+                        errorMessage = 'Esta conta foi desativada.';
+                    } else if (errorCode === 'auth/user-not-found') {
+                        errorMessage = 'Nenhuma conta encontrada com este e-mail.';
+                    } else if (errorCode === 'auth/wrong-password') {
+                        errorMessage = 'Senha incorreta.';
+                    }
+                    
+                    loginError.textContent = errorMessage;
+                    loginError.style.display = 'block';
+                    loginSuccess.style.display = 'none';
+                });
+        });
+
+        // Monitorar estado de autenticação
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                updateUIForAuthenticatedUser(user);
+            } else {
+                updateUIForUnauthenticatedUser();
+            }
+        });
+
+        // Atualizar UI para usuário autenticado
+        function updateUIForAuthenticatedUser(user) {
+            // Obter dados do usuário do Firestore
+            getDoc(doc(db, 'users', user.uid))
+                .then((docSnap) => {
+                    if (docSnap.exists()) {
+                        const userData = docSnap.data();
+                        
+                        // Atualizar botões de autenticação
+                        const authButtons = document.querySelector('.auth-buttons');
+                        authButtons.innerHTML = `
+                            <span style="margin-right: 1rem;">Olá, ${userData.name}</span>
+                            <button class="btn btn-outline" id="logoutBtn">Sair</button>
+                        `;
+                        
+                        // Adicionar evento de logout
+                        document.getElementById('logoutBtn').addEventListener('click', () => {
+                            signOut(auth);
+                        });
+                    }
+                })
+                .catch((error) => {
+                    console.error('Erro ao obter dados do usuário:', error);
+                });
+        }
+
+        // Atualizar UI para usuário não autenticado
+        function updateUIForUnauthenticatedUser() {
+            const authButtons = document.querySelector('.auth-buttons');
+            authButtons.innerHTML = `
+                <button class="btn btn-outline" id="loginBtn">Entrar</button>
+                <button class="btn btn-primary" id="signupBtn">Cadastrar</button>
+            `;
+            
+            // Reatribuir eventos aos botões
+            document.getElementById('loginBtn').addEventListener('click', () => {
+                loginModal.style.display = 'flex';
+            });
+            
+            document.getElementById('signupBtn').addEventListener('click', () => {
+                signupModal.style.display = 'flex';
+            });
+        }
+    </script>
+</body>
+</html>
